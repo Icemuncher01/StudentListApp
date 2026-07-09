@@ -4,34 +4,50 @@
   <title>Student List App</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-  <nav class="navbar navbar-dark bg-dark">
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
     <div class="container-fluid">
-      <a class="navbar-brand" href="/">Student List App</a>
-      <a class="nav-link text-white" href="/addStudent">Add Student</a>
+      <a class="navbar-brand" href="/">🎓 Student List App</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link text-white" href="/addStudent">Add Student</a></li>
+        </ul>
+      </div>
     </div>
   </nav>
 
+  <!-- Table -->
   <div class="container mt-4">
-    <h2 class="text-center">Students</h2>
-    <table class="table table-hover text-center">
-      <thead>
+    <h2 class="text-center mb-4">Students</h2>
+    <table class="table table-striped table-hover text-center align-middle">
+      <thead class="table-dark">
         <tr>
-          <th>ID</th><th>Name</th><th>DOB</th><th>Contact</th><th>Image</th>
+          <th>Name</th><th>Image</th><th>DOB</th><th>Contact</th><th>Edit</th><th>Delete</th>
         </tr>
       </thead>
       <tbody>
         <% for(let i=0; i < students.length; i++) { %>
           <tr>
-            <td><%= students[i].studentId %></td>
-            <td><a href="/student/<%= students[i].studentId %>"><%= students[i].name %></a></td>
-            <td><%= students[i].dob %></td>
+            <td><a href="/student/<%= students[i].studentId %>" class="text-decoration-none"><%= students[i].name %></a></td>
+            <td>
+              <% if (students[i].image) { %>
+                <img src="/images/<%= students[i].image %>" class="img-thumbnail" style="max-width:80px;">
+              <% } else { %>
+                <span class="text-muted">No image</span>
+              <% } %>
+            </td>
+            <td><%= new Date(students[i].dob).toLocaleDateString('en-SG') %></td>
             <td><%= students[i].contact %></td>
-            <td><img src="<%= students[i].image %>" width="80"></td>
+            <td><a href="/editStudent/<%= students[i].studentId %>" class="btn btn-warning btn-sm">Edit</a></td>
+            <td><a href="/deleteStudent/<%= students[i].studentId %>" class="btn btn-danger btn-sm"
+              onclick="return confirm('Delete <%= students[i].name %>?')">Delete</a></td>
           </tr>
         <% } %>
       </tbody>
     </table>
   </div>
+
 </body>
 </html>
